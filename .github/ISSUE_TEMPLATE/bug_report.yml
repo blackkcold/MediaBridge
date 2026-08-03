@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible MediaBridge problem. Use private vulnerability reporting for security issues.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach real production media, credentials, device serial numbers or personal information.
+  - type: input
+    id: version
+    attributes:
+      label: MediaBridge version
+      placeholder: v0.3.1
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS and hardware
+      placeholder: macOS 14.x, Apple Silicon
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: Describe what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Use synthetic paths and sample data only.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove usernames, absolute paths, project names, serial numbers and other sensitive data.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data-safety impact
+      options:
+        - label: The issue may have modified source media or reported an unverified copy as successful.
