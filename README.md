@@ -5,74 +5,148 @@
 </p>
 
 <p align="center">
-  Native macOS media safety-copy and cataloging for DIT workflows.<br>
-  面向 DIT 工作流的 macOS 原生素材安全复制与管理工具。
+  <strong>Verified media safety-copy and cataloging for macOS DIT workflows.</strong><br>
+  Native, local-first, and designed around evidence you can review.
 </p>
 
-MediaBridge 通过预检、多目标复制、完整目标读回、双哈希、原子提交、断点恢复、ASC MHL 和审计链，为片场素材建立可复核的数据安全闭环。应用默认本地运行，不包含账号系统、云同步或遥测。
+<p align="center">
+  <a href="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build and Test"></a>
+  <a href="https://github.com/blackkcold/MediaBridge/releases/latest"><img src="https://img.shields.io/github/v/release/blackkcold/MediaBridge?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/blackkcold/MediaBridge/blob/main/LICENSE"><img src="https://img.shields.io/github/license/blackkcold/MediaBridge" alt="MIT License"></a>
+  <a href="https://www.apple.com/macos/sonoma/"><img src="https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white" alt="macOS 14+"></a>
+  <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5.10%2B-F05138?logo=swift&logoColor=white" alt="Swift 5.10+"></a>
+</p>
 
-> MediaBridge 当前是开发预览版。公开构建采用 ad-hoc 签名，尚未经过 Apple notarization，也不能替代片场既有的介质管理制度、人工核验和灾难恢复方案。
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja-JP.md">日本語</a> ·
+  <a href="README.ko-KR.md">한국어</a>
+</p>
 
-## 功能
+MediaBridge is a native macOS application for digital imaging technicians and small production teams that need a clear, repeatable chain of custody for media. It freezes the source scope, copies to independent destinations, reads every target back, and records the evidence in local catalogs and audit trails.
 
-- macOS 14+ 原生 SwiftUI 界面，包含新任务、执行监控、素材、历史、差异、工作流、插件和设置。
-- 自动识别源盘与目标盘的内置/外接属性、连接总线、容量、权限和物理设备拓扑。
-- 按源顶层文件夹筛选真实复制范围，并预览文件名、大小、创建时间和修改时间。
-- 单次源读取向 1–8 个目标扇出，目标文件完整读回后才允许原子提交。
-- XXH64 + SHA-256 校验，BLAKE3 checkpoint 边界验证和可恢复复制。
-- ASC MHL 2.0、C4 chain、JSONL SHA-256 前向审计链以及 JSON/CSV/PDF 报告。
-- SQLite WAL + FTS5 素材目录库、Quick Look 缩略图、分类筛选、星级和颜色标签。
-- H.264 1080p 代理、`.cube` LUT 解析以及非破坏性色彩 recipe 数据模型。
-- 隔离进程插件协议，为需要厂商授权的 RAW SDK 适配器保留稳定边界。
-- 跟随系统、浅色和深色主题；与实际工作模式完全隔离的开发者测试模式。
+The application runs locally. There is no account system, cloud sync, or telemetry.
 
-## 下载与运行
+> **Development preview:** Public builds are ad-hoc signed and are not notarized by Apple. MediaBridge complements — and does not replace — established on-set media procedures, human review, and disaster-recovery plans.
 
-从 GitHub 的 [Releases](../../releases) 下载最新的 `MediaBridge-<version>-macos-arm64.zip`，解压后将 `MediaBridge.app` 移入“应用程序”。首次启动时可在 Finder 中右键应用并选择“打开”。
+## Why MediaBridge
 
-当前预编译版本面向 Apple Silicon。由于公开开发构建尚未使用 Developer ID 签名和 notarization，macOS 可能显示安全提示；请先核对 Release 中的 SHA-256，再决定是否运行。
+Media work is not complete when bytes have been written. A dependable handoff needs to answer three questions:
 
-## 构建与测试
+1. What was selected from the source?
+2. Which independent destinations received it?
+3. What evidence proves that each destination can be read back correctly?
 
-环境要求：
+MediaBridge makes those questions explicit in the workflow and preserves the answers as inspectable records.
 
-- macOS 14 或更高版本
-- Xcode 16 或兼容的 Swift 5.10+ 工具链
+## Core capabilities
+
+### Verified transfers
+
+- Preflight checks before any destination write.
+- One source read fanned out to 1–8 destinations.
+- Internal/external volume detection, connection details, capacity, permissions, and physical-device topology.
+- Full target read-back before a file can be marked complete.
+- Atomic commit from a verified temporary file; existing destination paths are blocked rather than overwritten.
+
+### Recovery and evidence
+
+- BLAKE3 checkpoint boundaries for resumable transfers.
+- XXH64 and SHA-256 verification.
+- ASC MHL 2.0, C4 chain, JSONL forward audit chain, and JSON/CSV/PDF reports.
+- Recovery revalidates source identity, trusted offsets, and the final full read-back.
+
+### Catalog and review
+
+- SQLite WAL + FTS5 local media catalog.
+- Creation and modification timestamps, category filters, ratings, color labels, and Quick Look thumbnails.
+- Source top-level folder filters and a file-level preview that controls the actual copy scope.
+- Non-destructive proxy, LUT, and color-recipe data models.
+
+### Extensibility and isolation
+
+- Stable isolated plugin-host boundary for vendor-authorized RAW SDK adapters.
+- Separate developer test mode with its own catalog, audit trail, cache, plugin directory, and sample media root.
+- Probe, thumbnail, proxy, and plugin failures cannot alter a verified copy result.
+
+## Format boundary
+
+Every file format can be copied and verified as opaque bytes. Native decoding or playback for Sony X-OCN, ARRIRAW/HDE, RED R3D, Blackmagic RAW, and similar formats requires the appropriate vendor SDK, license, real media samples, and certification. The repository provides a plugin host but does not include or simulate unauthorized decoders. Built-in probing and proxy support depend on the codecs available through macOS AVFoundation and Quick Look.
+
+## Safety model
+
+| Stage | Guarantee |
+| --- | --- |
+| Scope | Source files and selected top-level folders are frozen before the job starts. |
+| Preflight | Failed checks produce zero destination writes. |
+| Transfer | Each target receives a temporary file on the same volume as its final path. |
+| Verification | The closed target is read back in full and compared with the source digest. |
+| Commit | Only a verified temporary file can be atomically committed. Conflicts are blocked. |
+| Evidence | MHL, audit events, checkpoints, reports, and catalog records remain locally inspectable. |
+
+MediaBridge never creates, deletes, formats, or renames content inside the source root.
+
+## Download
+
+Download the latest Apple Silicon build from [Releases](https://github.com/blackkcold/MediaBridge/releases/latest):
+
+1. Download `MediaBridge-<version>-macos-arm64.zip` and `SHA256SUMS.txt`.
+2. Verify the ZIP checksum before opening it.
+3. Extract `MediaBridge.app` to `/Applications`.
+4. On first launch, use **Open** from Finder's context menu if macOS shows a security prompt.
+
+The published preview is for Apple Silicon and uses ad-hoc signing. Developer ID signing and notarization are not yet part of the public release pipeline.
+
+## Build from source
+
+### Requirements
+
+- macOS 14 or later
+- Xcode 16 or a compatible Swift 5.10+ toolchain
 
 ```bash
 SWIFT_MODULECACHE_PATH="$PWD/.build/module-cache" \
 CLANG_MODULE_CACHE_PATH="$PWD/.build/clang-cache" \
 swift test --disable-sandbox
 
-bash scripts/build-app.sh 0.3.2
+bash scripts/build-app.sh <version>
 ```
 
-版本化 `.app`、ZIP 和相对路径 SHA-256 清单位于 `dist/MediaBridge-<version>-macos-<arch>/`。构建脚本拒绝覆盖既有输出，并在不包含开发者本机路径的临时目录中编译发布二进制。
+The build script writes versioned output to `dist/MediaBridge-<version>-macos-<arch>/`, refuses to overwrite an existing release directory, and compiles in an anonymous temporary build root so local machine paths do not enter release artifacts.
 
-## 安全语义
+GitHub Actions runs the build and test suite on macOS 14 for every pull request and every update to `main`.
 
-1. 预检通过前不写入目标。
-2. 正式路径存在时阻断，不覆盖，也不按大小静默跳过。
-3. 写入阶段计算的哈希不视为落盘证明；每个目标必须关闭后完整重新读取。
-4. 只有哈希一致的临时文件才能原子提交到正式路径。
-5. checkpoint 只用于恢复；恢复完成后仍执行完整目标读回。
-6. 媒体探测、缩略图、代理和插件失败不会改变素材复制结果。
-7. MediaBridge 不在源根目录创建、删除、格式化或重命名内容。
+## Project layout
 
-详细设计参见 [架构说明](Docs/ARCHITECTURE.md) 和 [插件 API](Docs/PLUGIN_API.md)。
+```text
+Sources/MediaBridgeCore/   Copy engine, catalogs, hashing, audit, reports, plugins
+Sources/MediaBridgeApp/    SwiftUI application and design system
+Tests/                     Deterministic unit and integration tests
+Packaging/                 App metadata and icon assets
+Docs/                      Architecture and plugin boundary documentation
+scripts/                   Reproducible local build helpers
+```
 
-## 专有格式边界
+## Contributing
 
-所有文件格式都能作为不透明字节完成复制和校验。Sony X-OCN、ARRIRAW/HDE、RED R3D、Blackmagic RAW 等格式的原生解码或播放，需要相应厂商 SDK、许可、真实介质样本和认证。仓库提供插件宿主，但不包含或伪造未获授权的解码支持。内置探测和代理能力取决于 macOS AVFoundation 与 Quick Look 提供的系统解码器。
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [DEVELOPMENT.md](DEVELOPMENT.md). In particular:
 
-## 参与开发
+- Keep the source read-only and preserve the verification invariants.
+- Add tests for copy, checkpoint, audit, catalog, and migration changes.
+- Do not commit real production media, customer information, device serials, credentials, signing material, or absolute local paths.
+- Report security issues privately using [SECURITY.md](SECURITY.md).
 
-- 贡献流程：[CONTRIBUTING.md](CONTRIBUTING.md)
-- 开发规范：[DEVELOPMENT.md](DEVELOPMENT.md)
-- 安全问题：[SECURITY.md](SECURITY.md)
-- 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- 版本记录：[CHANGELOG.md](CHANGELOG.md)
+## Documentation
+
+- [Architecture](Docs/ARCHITECTURE.md)
+- [Plugin API](Docs/PLUGIN_API.md)
+- [Contributing](CONTRIBUTING.md)
+- [Development guide](DEVELOPMENT.md)
+- [Security policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
 
 ## License
 
-MediaBridge 采用 [MIT License](LICENSE) 发布。厂商 SDK、编解码器、素材样本和第三方插件仍受各自许可约束。
+MediaBridge is released under the [MIT License](LICENSE). Vendor SDKs, codecs, sample media, and third-party plugins remain subject to their own licenses and distribution terms.
