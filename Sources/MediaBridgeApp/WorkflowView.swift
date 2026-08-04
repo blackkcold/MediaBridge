@@ -2,6 +2,7 @@ import MediaBridgeCore
 import SwiftUI
 import UniformTypeIdentifiers
 
+@MainActor
 struct WorkflowView: View {
     @Environment(AppModel.self) private var model
     @State private var advancedMode = false

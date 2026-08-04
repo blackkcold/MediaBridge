@@ -1,6 +1,7 @@
 import MediaBridgeCore
 import SwiftUI
 
+@MainActor
 struct RootView: View {
     @Environment(AppModel.self) private var model
 

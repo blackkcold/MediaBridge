@@ -2,6 +2,7 @@ import MediaBridgeCore
 import SwiftUI
 import UniformTypeIdentifiers
 
+@MainActor
 struct NewJobView: View {
     @Environment(AppModel.self) private var model
     @State private var showSourceImporter = false
@@ -170,6 +171,7 @@ private struct DestinationPanel: View {
     }
 }
 
+@MainActor
 private struct SourcePreviewPanel: View {
     @Environment(AppModel.self) private var model
 
@@ -232,9 +234,9 @@ private struct SourcePreviewPanel: View {
                 Text("复制文件夹")
                     .font(.headline)
                 Spacer()
-                Button("全选", action: model.selectAllSourceFolders)
+                Button("全选") { model.selectAllSourceFolders() }
                     .buttonStyle(.link)
-                Button("清空", action: model.clearSourceFolderSelection)
+                Button("清空") { model.clearSourceFolderSelection() }
                     .buttonStyle(.link)
             }
             List(model.sourceFolders) { folder in

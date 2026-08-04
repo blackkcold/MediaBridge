@@ -1,6 +1,7 @@
 import MediaBridgeCore
 import SwiftUI
 
+@MainActor
 struct ActiveJobView: View {
     @Environment(AppModel.self) private var model
     @State private var showCancelConfirmation = false
