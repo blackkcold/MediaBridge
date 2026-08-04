@@ -1,6 +1,7 @@
 import MediaBridgeCore
 import SwiftUI
 
+@MainActor
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var colorScheme

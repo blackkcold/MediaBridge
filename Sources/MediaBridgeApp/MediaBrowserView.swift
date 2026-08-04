@@ -2,6 +2,7 @@ import AppKit
 import MediaBridgeCore
 import SwiftUI
 
+@MainActor
 struct MediaBrowserView: View {
     @Environment(AppModel.self) private var model
     @State private var showInspector = true
@@ -72,6 +73,7 @@ struct MediaBrowserView: View {
     }
 }
 
+@MainActor
 private struct AssetCard: View {
     @Environment(AppModel.self) private var model
     let asset: MediaAsset
@@ -149,6 +151,7 @@ private struct AssetCard: View {
     }
 }
 
+@MainActor
 private struct AssetInspector: View {
     @Environment(AppModel.self) private var model
     let asset: MediaAsset?

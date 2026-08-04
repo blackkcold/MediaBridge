@@ -4,6 +4,12 @@ All notable changes to MediaBridge are documented in this file. The project foll
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-08-04
+
+### Fixed
+
+- Restore Swift 5.10 compatibility for `.cube` LUT parsing on GitHub Actions macOS runners.
+
 ## [0.3.1] - 2026-08-03
 
 ### Added
@@ -21,5 +27,6 @@ All notable changes to MediaBridge are documented in this file. The project foll
 - Release builds use an anonymous temporary build path.
 - Release checksum manifests contain relative paths only.
 
-[Unreleased]: ../../compare/v0.3.1...HEAD
+[Unreleased]: ../../compare/v0.3.2...HEAD
+[0.3.2]: ../../compare/v0.3.1...v0.3.2
 [0.3.1]: ../../releases/tag/v0.3.1

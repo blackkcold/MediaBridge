@@ -2,6 +2,7 @@ import MediaBridgeCore
 import SwiftUI
 
 @main
+@MainActor
 struct MediaBridgeApp: App {
     @State private var model = AppModel()
 

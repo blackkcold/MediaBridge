@@ -145,10 +145,10 @@ public struct LUTAsset: Identifiable, Codable, Hashable, Sendable {
         }
         var size = 0
         var values: [Float] = []
-        for rawLine in text.split(whereSeparator: \Character.isNewline) {
-            let line = rawLine.trimmingCharacters(in: .whitespaces)
+        for rawLine in text.split(whereSeparator: { $0.isNewline }) {
+            let line = rawLine.trimmingCharacters(in: CharacterSet.whitespaces)
             guard !line.isEmpty, !line.hasPrefix("#") else { continue }
-            let components = line.split(whereSeparator: \Character.isWhitespace).map(String.init)
+            let components = line.split(whereSeparator: { $0.isWhitespace }).map(String.init)
             if components.first == "LUT_3D_SIZE", components.count == 2 {
                 size = Int(components[1]) ?? 0
             } else if components.count == 3, let r = Float(components[0]), let g = Float(components[1]), let b = Float(components[2]) {

@@ -2,6 +2,7 @@ import MediaBridgeCore
 import SwiftUI
 import UniformTypeIdentifiers
 
+@MainActor
 struct PluginsView: View {
     @Environment(AppModel.self) private var model
     @State private var showImporter = false
