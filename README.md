@@ -44,7 +44,7 @@ SWIFT_MODULECACHE_PATH="$PWD/.build/module-cache" \
 CLANG_MODULE_CACHE_PATH="$PWD/.build/clang-cache" \
 swift test --disable-sandbox
 
-bash scripts/build-app.sh 0.3.1
+bash scripts/build-app.sh 0.3.2
 ```
 
 版本化 `.app`、ZIP 和相对路径 SHA-256 清单位于 `dist/MediaBridge-<version>-macos-<arch>/`。构建脚本拒绝覆盖既有输出，并在不包含开发者本机路径的临时目录中编译发布二进制。
