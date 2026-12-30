@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml/badge.svg?branch=main" alt="빌드 및 테스트"></a>
   <a href="https://github.com/blackkcold/MediaBridge/releases/latest"><img src="https://img.shields.io/github/v/release/blackkcold/MediaBridge?display_name=tag&sort=semver" alt="최신 릴리스"></a>
-  <a href="https://github.com/blackkcold/MediaBridge/blob/main/LICENSE"><img src="https://img.shields.io/github/license/blackkcold/MediaBridge" alt="MIT License"></a>
+  <a href="https://github.com/blackkcold/MediaBridge/blob/main/LICENSE"><img src="https://img.shields.io/badge/project%20license-MITNC--1.0-blue.svg" alt="MITNC-1.0"></a>
   <a href="https://www.apple.com/macos/sonoma/"><img src="https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white" alt="macOS 14+"></a>
   <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5.10%2B-F05138?logo=swift&logoColor=white" alt="Swift 5.10+"></a>
 </p>
@@ -149,4 +149,4 @@ scripts/                   재현 가능한 로컬 빌드 도우미
 
 ## 라이선스
 
-MediaBridge는 [MIT License](LICENSE)로 배포됩니다. 공급업체 SDK, 코덱, 샘플 미디어, 서드파티 플러그인에는 각각의 라이선스와 배포 조건이 적용됩니다.
+MediaBridge의 라이선스 부여가 가능한 고유 자료는 [MITNC-1.0](LICENSE) (`LicenseRef-MITNC-1.0`)에 따른 소스 공개 자료이며 OSI 승인 오픈 소스 라이선스가 아닙니다. 제2절은 Anthropic 및 정의된 제외 대상에 대한 권리를 유보합니다. 기존 MIT 허가와 공급업체 SDK, 코덱, 샘플 미디어, 서드파티 플러그인의 원래 조건은 계속 적용됩니다. [NOTICE](NOTICE)를 참고하세요.

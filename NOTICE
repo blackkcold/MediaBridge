@@ -1,0 +1,7 @@
+# License scope and historical grants
+
+The root `LICENSE` states the MITNC-1.0 terms for project-owned material that the copyright holders are entitled to license. Earlier distributions under MIT retain their existing terms and permissions; this change does not retroactively revoke them.
+
+Vendor SDKs, codecs, sample media, third-party plugins and any independently licensed material remain subject to their own license and distribution terms. Existing attribution and copyright notices must be retained. MediaBridge's implementation does not confer rights to third-party media or proprietary formats.
+
+MITNC-1.0 is a source-available license, not an OSI-approved open-source license.

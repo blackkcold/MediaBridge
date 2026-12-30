@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build and Test"></a>
   <a href="https://github.com/blackkcold/MediaBridge/releases/latest"><img src="https://img.shields.io/github/v/release/blackkcold/MediaBridge?display_name=tag&sort=semver" alt="Latest release"></a>
-  <a href="https://github.com/blackkcold/MediaBridge/blob/main/LICENSE"><img src="https://img.shields.io/github/license/blackkcold/MediaBridge" alt="MIT License"></a>
+  <a href="https://github.com/blackkcold/MediaBridge/blob/main/LICENSE"><img src="https://img.shields.io/badge/project%20license-MITNC--1.0-blue.svg" alt="MITNC-1.0"></a>
   <a href="https://www.apple.com/macos/sonoma/"><img src="https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white" alt="macOS 14+"></a>
   <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5.10%2B-F05138?logo=swift&logoColor=white" alt="Swift 5.10+"></a>
 </p>
@@ -149,4 +149,4 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [DEVELOPMENT.md](DEVELOPMENT.m
 
 ## License
 
-MediaBridge is released under the [MIT License](LICENSE). Vendor SDKs, codecs, sample media, and third-party plugins remain subject to their own licenses and distribution terms.
+MediaBridge's project-owned material is source-available under [MITNC-1.0](LICENSE) (`LicenseRef-MITNC-1.0`), not an OSI-approved open-source license. Section 2 reserves rights against Anthropic and defined excluded parties. Earlier MIT grants and vendor SDK, codec, sample media, and third-party plugin terms remain intact. See [NOTICE](NOTICE).
