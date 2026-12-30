@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/blackkcold/MediaBridge/actions/workflows/ci.yml/badge.svg?branch=main" alt="构建与测试"></a>
   <a href="https://github.com/blackkcold/MediaBridge/releases/latest"><img src="https://img.shields.io/github/v/release/blackkcold/MediaBridge?display_name=tag&sort=semver" alt="最新版本"></a>
-  <a href="https://github.com/blackkcold/MediaBridge/blob/main/LICENSE"><img src="https://img.shields.io/github/license/blackkcold/MediaBridge" alt="MIT 许可证"></a>
+  <a href="https://github.com/blackkcold/MediaBridge/blob/main/LICENSE"><img src="https://img.shields.io/badge/project%20license-MITNC--1.0-blue.svg" alt="MITNC-1.0"></a>
   <a href="https://www.apple.com/macos/sonoma/"><img src="https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white" alt="macOS 14+"></a>
   <a href="https://www.swift.org/"><img src="https://img.shields.io/badge/Swift-5.10%2B-F05138?logo=swift&logoColor=white" alt="Swift 5.10+"></a>
 </p>
@@ -149,4 +149,4 @@ scripts/                   可重复的本地构建脚本
 
 ## 许可证
 
-MediaBridge 采用 [MIT License](LICENSE) 发布。厂商 SDK、编解码器、素材样本和第三方插件仍受各自许可证和分发条款约束。
+MediaBridge 可依法许可的原创材料采用 [MITNC-1.0](LICENSE)（`LicenseRef-MITNC-1.0`），属于源码可用（source-available），并非 OSI 认可的开源许可。第 2 节明确保留针对 Anthropic 及定义的相关方的权利。历史 MIT 授权及厂商 SDK、编解码器、素材样本和第三方插件的原许可继续有效，详见 [NOTICE](NOTICE)。
